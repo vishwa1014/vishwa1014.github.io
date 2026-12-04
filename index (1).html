@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Vishwa, a second-year B.Tech Computer Science and Engineering student at REVA University.">
+  <title>Vishwa | Aspiring Software Developer</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2e;
+      --surface-2: #18233b;
+      --text: #eef3ff;
+      --muted: #a8b4cc;
+      --accent: #69e0c0;
+      --accent-2: #8aa7ff;
+      --line: rgba(180, 198, 230, .16);
+      --shadow: 0 18px 55px rgba(0, 0, 0, .25);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(105, 224, 192, .10), transparent 35%),
+        radial-gradient(ellipse at 90% 20%, rgba(138, 167, 255, .12), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 16, 32, .82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: -.04em;
+      font-size: 1.25rem;
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 25px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .92rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { padding: 112px 0 96px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .75rem;
+      font-weight: 800;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+    h1 {
+      max-width: 850px;
+      margin: 20px 0 18px;
+      font-size: clamp(3rem, 8vw, 6.2rem);
+      line-height: .99;
+      letter-spacing: -.075em;
+    }
+    h1 .highlight {
+      background: linear-gradient(100deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      margin: 0 0 30px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 19px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 750;
+      border: 1px solid var(--line);
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .button.primary { color: #071711; background: var(--accent); border-color: var(--accent); }
+    section { padding: 76px 0; scroll-margin-top: 80px; }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -.055em;
+      line-height: 1.1;
+      margin: 10px 0;
+    }
+    .section-heading p { color: var(--muted); max-width: 620px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 22px; }
+    .panel, .project-card {
+      background: linear-gradient(145deg, rgba(24, 35, 59, .94), rgba(18, 26, 46, .94));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    .panel { padding: 28px; }
+    .panel p { color: var(--muted); margin: 0; }
+    .focus-card { display: flex; flex-direction: column; justify-content: center; }
+    .focus-card strong { color: var(--accent); font-size: 1.7rem; letter-spacing: -.04em; }
+    .focus-card span { color: var(--muted); font-size: .95rem; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project-card { padding: 27px; transition: transform .22s ease, border-color .22s ease; }
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(105, 224, 192, .55); }
+    .project-number { color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: .12em; }
+    .project-card h3 { font-size: 1.45rem; margin: 10px 0; letter-spacing: -.035em; }
+    .project-card p { color: var(--muted); min-height: 78px; margin: 0 0 20px; }
+    .text-link { color: var(--accent); text-decoration: none; font-weight: 750; }
+    .text-link:hover { text-decoration: underline; }
+    .skills { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill {
+      padding: 10px 15px;
+      color: #dce7fb;
+      background: rgba(138, 167, 255, .09);
+      border: 1px solid rgba(138, 167, 255, .22);
+      border-radius: 999px;
+      font-size: .94rem;
+    }
+    .contact-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 34px;
+      background: linear-gradient(110deg, rgba(105, 224, 192, .12), rgba(138, 167, 255, .10));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+    }
+    .contact-panel h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: -.05em; }
+    .contact-panel p { margin: 0; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .9rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 720px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 17px 0; gap: 12px; }
+      .nav-links { gap: 15px; }
+      .hero { padding: 82px 0 65px; }
+      section { padding: 58px 0; }
+      .about-grid, .projects { grid-template-columns: 1fr; }
+      .project-card p { min-height: 0; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">Vishwa<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="eyebrow">Aspiring Software Developer</div>
+      <h1>Hi, I'm <span class="highlight">Vishwa.</span></h1>
+      <p>
+        A second-year B.Tech Computer Science and Engineering student at REVA University,
+        interested in programming, problem-solving, and building for the web.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="#projects">Explore my work</a>
+        <a class="button" href="https://github.com/vishwa1014" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
+      </div>
+    </section>
+
+    <section class="container" id="about">
+      <div class="section-heading">
+        <div class="eyebrow">A little about me</div>
+        <h2>Learning by building.</h2>
+        <p>I'm developing my technical foundation through coursework, coding practice, and hands-on exploration.</p>
+      </div>
+      <div class="about-grid">
+        <div class="panel">
+          <p>
+            I'm a Computer Science and Engineering student at REVA University with an interest
+            in software development and technology. I'm building my programming and
+            problem-solving skills while learning languages, databases, and web development.
+            I enjoy exploring new concepts and applying what I learn through practical work.
+            My goal is to keep improving, collaborate with others, and work towards opportunities
+            where I can grow as a software developer.
+          </p>
+        </div>
+        <div class="panel focus-card">
+          <strong>Education</strong>
+          <span>2nd Year · B.Tech Computer Science and Engineering</span>
+          <span>REVA University</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="projects">
+      <div class="section-heading">
+        <div class="eyebrow">Selected work</div>
+        <h2>Projects & practice.</h2>
+        <p>A couple of places where I'm documenting my learning and code.</p>
+      </div>
+      <div class="projects">
+        <article class="project-card">
+          <div class="project-number">PROJECT 01</div>
+          <h3>Hello World</h3>
+          <p>A beginner repository used to practise working with GitHub and managing a code project.</p>
+          <a class="text-link" href="https://github.com/vishwa1014/Hello-World" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+        </article>
+        <article class="project-card">
+          <div class="project-number">PROJECT 02</div>
+          <h3>LeetCode Solutions</h3>
+          <p>A collection of C solutions for coding practice across arrays, strings, searching, algorithms, and stacks.</p>
+          <a class="text-link" href="https://github.com/vishwa1014/leetcode-solutions" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="skills">
+      <div class="section-heading">
+        <div class="eyebrow">What I'm learning</div>
+        <h2>Skills & tools.</h2>
+        <p>Technologies and skills I'm currently developing and using in my learning journey.</p>
+      </div>
+      <div class="skills" aria-label="Skills">
+        <span class="skill">C</span>
+        <span class="skill">Java</span>
+        <span class="skill">SQL</span>
+        <span class="skill">MySQL</span>
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">Git</span>
+        <span class="skill">GitHub</span>
+        <span class="skill">VS Code</span>
+        <span class="skill">Problem Solving</span>
+      </div>
+    </section>
+
+    <section class="container" id="contact">
+      <div class="contact-panel">
+        <div>
+          <div class="eyebrow">Get in touch</div>
+          <h2>Let's connect.</h2>
+          <p>Explore my projects and follow my learning journey on GitHub.</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="https://github.com/vishwa1014" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year">2026</span> Vishwa</span>
+      <span>Built as a learning portfolio.</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
